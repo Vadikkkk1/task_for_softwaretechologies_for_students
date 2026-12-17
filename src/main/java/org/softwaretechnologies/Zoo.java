@@ -4,7 +4,6 @@ import org.softwaretechnologies.animals.Animal;
 import org.softwaretechnologies.animals.AnimalType;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -33,9 +32,12 @@ public class Zoo {
      * @return Звуки животных, в алфавитном порядке имени животного.
      */
     public List<String> soundAllAnimalsSortByName() {
+        List<Animal> sorted = new ArrayList<>(animalList);
+        sorted.sort(Comparator.comparing(Animal::getName));
         List<String> sounds = new ArrayList<>();
-        // TODO заполните корректно список звуков
-
+        for (Animal animal : sorted) {
+            sounds.add(animal.sound());
+        }
         return sounds;
     }
 
